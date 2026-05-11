@@ -1,0 +1,198 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veta Datos | Datos que generan valor</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <script defer src="{% static 'js/main.js' %}"></script>
+</head>
+<body>
+<header class="header">
+  <nav class="nav">
+    <a class="brand" href="#inicio"><img src="{% static 'img/logo_veta_datos.png' %}" alt="Veta Datos"><div><b>Veta Datos</b><span>Datos que generan valor</span></div></a>
+    <button class="menu">☰</button>
+    <div class="links">
+      <a href="#empresa">Empresa</a><a href="#catalogo">Catálogo</a><a href="#paquetes">Paquetes</a><a href="#partners">Partnership</a><a class="cta-link" href="#contacto">Contacto</a>
+    </div>
+  </nav>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="hero-text reveal">
+    <span class="pill">Ingeniería de datos · Automatización · Software a medida</span>
+    <h1>Transformamos datos en decisiones inteligentes.</h1>
+    <p>Soluciones web profesionales para empresas que quieren dejar atrás Excel, centralizar información y automatizar procesos con tecnología segura, escalable e intuitiva.</p>
+    <div class="actions"><a class="btn primary" href="#catalogo">Ver catálogo</a><a class="btn ghost" href="#contacto">Solicitar diagnóstico</a></div>
+    <div class="badges"><span>Más control</span><span>Más eficiencia</span><span>Más seguridad</span><span>Mejores resultados</span></div>
+  </div>
+  <div class="dashboard reveal">
+    <div class="window"><i></i><i></i><i></i></div>
+    <div class="kpis"><div><small>Ventas</small><b>$48,750</b><em>+15%</em></div><div><small>Productos</small><b>320</b><em>+8%</em></div><div><small>Inventario</small><b>1,250</b><em>+12%</em></div></div>
+    <div class="bars"><span style="--h:40%"></span><span style="--h:60%"></span><span style="--h:50%"></span><span style="--h:78%"></span><span style="--h:70%"></span><span style="--h:92%"></span></div>
+    <p>Dashboard empresarial con métricas, reportes, inventario y control de datos.</p>
+  </div>
+</section>
+
+<section id="empresa" class="section">
+  <div class="title reveal"><span>Empresa</span><h2>Soluciones para empresas que ya superaron la capacidad de Excel.</h2></div>
+  <div class="cards3">
+    <article class="card reveal"><div class="icon">◆</div><h3>Misión</h3><p>Convertir información desordenada en sistemas web confiables para controlar, analizar y decidir mejor.</p></article>
+    <article class="card reveal"><div class="icon">◈</div><h3>Visión</h3><p>Ser una marca reconocida por crear tecnología directa, resistente, segura y alineada a la operación real del cliente.</p></article>
+    <article class="card reveal"><div class="icon">✦</div><h3>Valores</h3><p>Integridad de datos, seguridad, eficiencia directa, escalabilidad, atención personalizada y mejora continua.</p></article>
+  </div>
+</section>
+
+<section class="section dark">
+  <div class="title reveal"><span>Mercado objetivo</span><h2>Organizaciones con procesos críticos, datos pesados y necesidad de control.</h2></div>
+  <div class="market reveal"><div><b>Empresas descentralizadas</b><p>Sucursales o áreas que necesitan compartir datos en tiempo real.</p></div><div><b>Administración y finanzas</b><p>Equipos que manejan nómina, reportes, incidencias o presupuestos.</p></div><div><b>Negocios en crecimiento</b><p>Empresas que requieren bases SQL y sistemas escalables.</p></div><div><b>Operación e inventarios</b><p>Áreas que necesitan trazabilidad, stock inteligente y alertas.</p></div></div>
+</section>
+
+<section id="catalogo" class="section">
+  <div class="title reveal"><span>Catálogo conectado a base de datos</span><h2>Productos y servicios de vanguardia.</h2><p>La información se carga desde SQLite con Django y puede editarse desde el panel administrativo.</p></div>
+  <div class="filters reveal"><button class="filter active" data-filter="Todos">Todos</button><button class="filter" data-filter="Producto">Productos</button><button class="filter" data-filter="Servicio">Servicios</button></div>
+  <div class="catalog">
+    {% for item in productos %}
+    <article class="product reveal" data-type="{{ item.tipo }}">
+      {% if item.destacado %}<span class="tag">Destacado</span>{% endif %}
+      <small>{{ item.tipo }} · {{ item.categoria }}</small><h3>{{ item.nombre }}</h3><p class="focus">{{ item.enfoque }}</p><p>{{ item.descripcion }}</p>
+      <ul>{% for beneficio in item.lista_beneficios %}<li>{{ beneficio }}</li>{% endfor %}</ul>
+      <div class="tech">{{ item.tecnologias }}</div><p class="deliver"><b>Entregable:</b> {{ item.entregable }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="paquetes" class="section dark">
+  <div class="title reveal">
+    <span>Implementación</span>
+    <h2>Paquetes claros para cada nivel de madurez digital.</h2>
+    <p>Elige el nivel que mejor se adapte al tamaño, operación y necesidad tecnológica de la empresa.</p>
+  </div>
+
+  <div class="cards3">
+    {% for paquete in paquetes %}
+    <article class="price reveal {% if paquete.nombre == 'Avanzado' %}featured{% endif %}">
+      <div class="package-head">
+        <span>Paquete</span>
+        <h3>{{ paquete.nombre }}</h3>
+      </div>
+
+      <p class="package-scope">{{ paquete.alcance }}</p>
+
+      <div class="support-box">
+        <b>Soporte incluido:</b>
+        <p>{{ paquete.soporte }}</p>
+      </div>
+
+      <button class="btn small quote-btn" data-package="{{ paquete.nombre }}">Cotizar {{ paquete.nombre }}</button>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="title reveal"><span>Modelo Canvas</span><h2>Propuesta técnica convertida en modelo de negocio.</h2></div>
+  <div class="canvas reveal"><div><b>Segmentos</b><span>Empresas con procesos manuales.</span></div><div><b>Valor</b><span>Automatización, seguridad y análisis.</span></div><div><b>Canales</b><span>Web, redes y consultoría.</span></div><div><b>Relación</b><span>Soporte, capacitación y mejora.</span></div><div><b>Ingresos</b><span>Implementación, módulos y soporte.</span></div><div><b>Recursos</b><span>Django, Python, Pandas y SQL.</span></div><div><b>Actividades</b><span>Desarrollo, migración y auditoría.</span></div><div><b>Socios</b><span>Cloud, clientes expertos y Python.</span></div><div><b>Costos</b><span>Desarrollo, hosting y mantenimiento.</span></div></div>
+</section>
+
+
+<section id="partners" class="section">
+  <div class="title reveal">
+    <span>Partnership</span>
+    <h2>Aliados tecnológicos que fortalecen la solución.</h2>
+    <p>Veta Datos trabaja bajo tecnologías y ecosistemas utilizados globalmente por empresas líderes.</p>
+  </div>
+
+  <div class="partners-logos reveal">
+
+    <article class="logo-card">
+      <img src="{% static 'img/aws_real.png' %}" alt="AWS">
+      <p>Infraestructura cloud y escalabilidad empresarial.</p>
+    </article>
+
+    <article class="logo-card">
+      <img src="{% static 'img/azure_real.png' %}" alt="Azure">
+      <p>Integración corporativa, bases de datos y analítica.</p>
+    </article>
+
+    <article class="logo-card">
+      <img src="{% static 'img/powerbi_real.png' %}" alt="Power BI">
+      <p>Dashboards, KPIs y visualización de información.</p>
+    </article>
+
+    <article class="logo-card">
+      <img src="{% static 'img/django_real.png' %}" alt="Django">
+      <p>Framework robusto para sistemas web empresariales.</p>
+    </article>
+
+    <article class="logo-card">
+      <img src="{% static 'img/postgresql_real.png' %}" alt="PostgreSQL">
+      <p>Bases de datos escalables y seguras.</p>
+    </article>
+
+    <article class="logo-card">
+      <img src="{% static 'img/cloudflare_real.png' %}" alt="Cloudflare">
+      <p>Seguridad web y optimización de tráfico.</p>
+    </article>
+
+  </div>
+</section>
+
+
+<section class="section dark">
+  <div class="title reveal"><span>Capacitación</span><h2>Adopción tecnológica sin complicaciones.</h2></div>
+  <div class="timeline reveal"><div><b>01 Diagnóstico</b><p>Procesos, usuarios y datos críticos.</p></div><div><b>02 Capacitación operativa</b><p>Uso del sistema, catálogo, reportes y panel.</p></div><div><b>03 Capacitación técnica</b><p>Usuarios, datos, seguridad y buenas prácticas.</p></div><div><b>04 Soporte</b><p>Acompañamiento posterior y mejoras.</p></div></div>
+</section>
+
+<section id="contacto" class="contact reveal">
+  <div>
+    <span>Contacto y cotización</span>
+    <h2>¿Listo para convertir tus datos en valor?</h2>
+    <p>Solicita una cotización. El formulario guarda la solicitud en la base de datos y queda visible en el panel de administración.</p>
+    {% if mensaje %}
+      <div class="success-message">{{ mensaje }}</div>
+    {% endif %}
+  </div>
+
+  <div class="contact-card">
+    <a class="email" href="mailto:{{ correo }}">{{ correo }}</a>
+
+    <form method="post" class="quote-form">
+      {% csrf_token %}
+      <label>Paquete de interés</label>
+      <select name="paquete" id="paqueteSelect" required>
+        <option value="Solo diagnóstico">Solo diagnóstico</option>
+        <option value="Esencial">Esencial</option>
+        <option value="Avanzado">Avanzado</option>
+        <option value="Premium">Premium</option>
+      </select>
+
+      <label>Nombre de la empresa</label>
+      <input type="text" name="nombre_empresa" placeholder="Ej. Veta Datos" required>
+
+      <label>Nombre de contacto</label>
+      <input type="text" name="contacto" placeholder="Ej. Diego González" required>
+
+      <label>Correo</label>
+      <input type="email" name="correo" placeholder="correo@empresa.com" required>
+
+      <label>Teléfono</label>
+      <input type="text" name="telefono" placeholder="Opcional">
+
+      <label>Necesidad principal</label>
+      <textarea name="necesidad" rows="4" placeholder="Describe si necesitas migración de Excel, inventario, reportes, dashboards, etc." required></textarea>
+
+      <button type="submit" class="btn primary full">Enviar solicitud</button>
+    </form>
+
+    <div class="socials">
+      <a href="{{ facebook_url }}" target="_blank"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-3.3 0-5 2-5 5v2H6v4h3v5h4v-5h3.1l.9-4H13V9c0-.7.3-1 1-1z"/></svg>Facebook</a>
+      <a href="{{ instagram_url }}" target="_blank"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H7zm5 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm4.5-1.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><a class="footbrand" href="#inicio"><img src="{% static 'img/logo_veta_datos.png' %}" alt="Veta Datos"><span>Veta Datos</span></a><p>© 2026 · Tecnología · Datos · Resultados</p></footer>
+</body></html>
